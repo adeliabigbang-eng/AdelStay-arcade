@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdelStay Gaming Arcade</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background-color: #000000;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+    }
+
+    h1 {
+        font-family: 'Press Start 2P', cursive; /* arcade-style font */
+        color: #CBA0FF;
+        font-size: 2em;
+        margin-top: 40px;
+        text-shadow: 0 0 10px #CBA0FF;
+    }
+
+    h2 {
+        color: #A0C4FF;
+        font-size: 1.2em;
+        margin-bottom: 30px;
+        text-shadow: 0 0 5px #A0C4FF;
+    }
+
+    button {
+        background-color: #CBA0FF;
+        border: none;
+        color: #000;
+        font-size: 1em;
+        padding: 10px 20px;
+        margin: 10px;
+        cursor: pointer;
+        border-radius: 8px;
+        box-shadow: 0 0 10px #CBA0FF;
+        transition: transform 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px #A0C4FF;
+    }
+
+    .hidden {
+        display: none;
+        background-color: #1a1a1a;
+        padding: 15px;
+        margin: 10px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px #A0C4FF;
+    }
+
+    .page {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        width: 90%;
+        max-width: 600px;
+    }
+
+    .active {
+        display: flex;
+    }
+</style>
+</head>
+<body>
+
+<!-- Home Page -->
+<div id="homePage" class="page active">
+    <h1>🎂 The Mystery Game</h1>
+    <h2>Press the button to get a random case</h2>
+    <button onclick="goToGame()">🎲 Generate Game</button>
+</div>
+
+<!-- Game Page -->
+<div id="gamePage" class="page">
+    <h1>🕵️ Scenario</h1>
+    <div style="background-color:#111; padding:15px; border-radius:10px; box-shadow:0 0 10px #CBA0FF; margin-bottom:20px;">
+        Attention detectives! The birthday cake was here just a few minutes ago… and now it’s gone. No crumbs. No box. No witnesses. Someone in this group knows what happened. Press 'Next Clue' to investigate!
+    </div>
+
+    <button onclick="nextClue()">Next Clue</button>
+
+    <div id="clue1" class="hidden">Clue 1: The cake was last seen near the table when only a few people were active in chat.</div>
+    <div id="clue2" class="hidden">Clue 2: One person knew the cake flavor before it was officially revealed.</div>
+    <div id="clue3" class="hidden">Clue 3: A message was sent saying: "Save me a slice 👀" … but the sender claims it was a joke.</div>
+    <div id="finalClue" class="hidden">Final Clue: This wasn’t done to ruin the party. The reason was actually positive.</div>
+
+    <button onclick="revealRoles()">Reveal Role</button>
+
+    <div id="roles" class="hidden">
+        <div>🎭 Roles</div>
+        <ul id="rolesList"></ul>
+    </div>
+
+    <button onclick="goHome()">⬅️ Back to Home</button>
+</div>
+
+<script>
+    const pages = {
+        home: document.getElementById('homePage'),
+        game: document.getElementById('gamePage')
+    };
+
+    function goToGame() {
+        pages.home.classList.remove('active');
+        pages.game.classList.add('active');
+        shuffleRoles();
+    }
+
+    function goHome() {
+        pages.game.classList.remove('active');
+        pages.home.classList.add('active');
+        resetGame();
+    }
+
+    // Clues logic
+    const clues = ['clue1', 'clue2', 'clue3', 'finalClue'];
+    let clueIndex = 0;
+    function nextClue() {
+        if(clueIndex < clues.length){
+            document.getElementById(clues[clueIndex]).classList.add('active');
+            document.getElementById(clues[clueIndex]).style.display = 'block';
+            clueIndex++;
+        }
+    }
+
+    function resetGame() {
+        clueIndex = 0;
+        clues.forEach(id => {
+            document.getElementById(id).classList.remove('active');
+            document.getElementById(id).style.display = 'none';
+        });
+        document.getElementById('roles').classList.remove('active');
+        document.getElementById('roles').style.display = 'none';
+    }
+
+    // Roles logic
+    const roles = ['Detective', 'Witness', 'Cake Hider', 'Cake Guard'];
+    function shuffleRoles() {
+        const shuffled = roles.sort(() => Math.random() - 0.5);
+        const list = document.getElementById('rolesList');
+        list.innerHTML = '';
+        shuffled.forEach(r => {
+            const li = document.createElement('li');
+            li.textContent = r;
+            list.appendChild(li);
+        });
+    }
+
+    function revealRoles() {
+        const rolesDiv = document.getElementById('roles');
+        rolesDiv.classList.add('active');
+        rolesDiv.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
